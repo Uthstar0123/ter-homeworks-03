@@ -4,12 +4,9 @@ terraform {
       source  = "kreuzwerker/docker"
     }
   }
-  required_version = "~>1.12.0" /*Многострочный комментарий.
- Требуемая версия terraform */
+  required_version = "~>1.17.0"
 }
 provider "docker" {}
-
-#однострочный комментарий
 
 resource "random_password" "random_string" {
   length      = 16
@@ -19,19 +16,17 @@ resource "random_password" "random_string" {
   min_numeric = 1
 }
 
-/*
-resource "docker_image" {
+resource "docker_image" "nginx" {
   name         = "nginx:latest"
   keep_locally = true
 }
 
-resource "docker_container" "1nginx" {
+resource "docker_container" "nginx" {
   image = docker_image.nginx.image_id
-  name  = "example_${random_password.random_string_FAKE.resulT}"
+  name  = "Hello_Worlds"
 
   ports {
     internal = 80
     external = 9090
   }
 }
-*/
