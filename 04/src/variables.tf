@@ -1,57 +1,40 @@
-###cloud vars
-variable "token" {
-  type        = string
-  description = "OAuth-token; https://cloud.yandex.ru/docs/iam/concepts/authorization/oauth-token"
-}
-
-variable "cloud_id" {
-  type        = string
-  description = "https://cloud.yandex.ru/docs/resource-manager/operations/cloud/get-id"
-}
-
-variable "folder_id" {
-  type        = string
-  description = "https://cloud.yandex.ru/docs/resource-manager/operations/folder/get-id"
-}
-
 variable "default_zone" {
+  description = "Availability zone for the subnet and virtual machines."
   type        = string
   default     = "ru-central1-a"
-  description = "https://cloud.yandex.ru/docs/overview/concepts/geo-scope"
 }
+
 variable "default_cidr" {
+  description = "IPv4 CIDR blocks for the subnet."
   type        = list(string)
   default     = ["10.0.1.0/24"]
-  description = "https://cloud.yandex.ru/docs/vpc/operations/subnet-create"
 }
 
 variable "vpc_name" {
+  description = "Name of the network and subnet."
   type        = string
   default     = "develop"
-  description = "VPC network&subnet name"
 }
-
-###common vars
 
 variable "vms_ssh_root_key" {
+  description = "Public SSH key for the ubuntu user."
   type        = string
-  default     = "your_ssh_ed25519_key"
-  description = "ssh-keygen -t ed25519"
 }
 
-###example vm_web var
-variable "vm_web_name" {
+variable "vm_image_family" {
+  description = "Public image family for both virtual machines."
   type        = string
-  default     = "netology-develop-platform-web"
-  description = "example vm_web_ prefix"
+  default     = "ubuntu-2204-lts"
 }
 
-###example vm_db var
-variable "vm_db_name" {
+variable "vm_platform" {
+  description = "Compute platform for both virtual machines."
   type        = string
-  default     = "netology-develop-platform-db"
-  description = "example vm_db_ prefix"
+  default     = "standard-v3"
 }
 
-
-
+variable "vm_core_fraction" {
+  description = "Guaranteed vCPU performance percentage."
+  type        = number
+  default     = 20
+}

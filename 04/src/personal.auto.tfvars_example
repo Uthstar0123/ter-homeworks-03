@@ -1,3 +1,3 @@
-token  =  ""
-cloud_id  = ""
-folder_id = ""
+# Supply Yandex Cloud credentials via YC_TOKEN, YC_CLOUD_ID and YC_FOLDER_ID.
+# Supply this public key via TF_VAR_vms_ssh_root_key or a local tfvars file.
+vms_ssh_root_key = "ssh-ed25519 YOUR_PUBLIC_KEY"
