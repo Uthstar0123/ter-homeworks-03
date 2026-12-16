@@ -19,7 +19,7 @@ foreach ($exercise in '04/src', '04/demonstration1') {
     Push-Location (Join-Path '.\ter-hw05-upstream' $exercise)
     Write-Host "=== $exercise ==="
     tflint --recursive
-    checkov -d . --framework terraform --download-external-modules false --compact
+    checkov -d . --framework terraform --download-external-modules false --skip-download --compact
     Pop-Location
 }
 ```
@@ -106,7 +106,7 @@ terraform force-unlock $lockId
 ```powershell
 # Из 04/src с настроенным учебным backend:
 tflint --recursive
-checkov -d . --framework terraform --download-external-modules false --compact
+checkov -d . --framework terraform --download-external-modules false --skip-download --compact
 terraform validate -no-color
 terraform plan -no-color
 ```
@@ -138,7 +138,13 @@ Copy-Item .\bad-list.tf.example .\bad_override.tf
 try { 'var.ips' | terraform console -no-color } finally { Remove-Item .\bad_override.tf }
 ```
 
-Ошибка в двух отрицательных тестах ожидаема. **Скриншоты из клиентского запуска ещё не приложены.**
+Ошибка в двух отрицательных тестах ожидаема. Я проверила опубликованный код на Terraform 1.17.0 в отдельном Linux-окружении. Корректные значения выводятся; оба неверных default приводят к `Invalid value for variable`. В этом режиме `console` может дополнительно напечатать значение после диагностики и вернуть код 0; доказательство валидации — именно текст ошибки, не код возврата.
+
+![Корректный IP и список](screenshots/06-ip-valid.png)
+
+![Ошибка валидации одиночного адреса](screenshots/07-ip-invalid.png)
+
+![Ошибка валидации списка](screenshots/08-list-invalid.png)
 
 ## Очистка после съёмки
 
