@@ -1,0 +1,32 @@
+services:
+  app:
+    image: ${APP_IMAGE:?Укажите полный тег образа приложения в Container Registry}
+    restart: unless-stopped
+    environment:
+      DB_HOST: ${DB_HOST:?Укажите FQDN базы}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?Укажите пользователя базы}
+      DB_PASSWORD: ${DB_PASSWORD:?Укажите пароль базы}
+      DB_NAME: ${DB_NAME:?Укажите имя базы}
+      DB_SSL_CA: /run/yc-certs/root.crt
+    volumes:
+      - type: bind
+        source: ./certs/root.crt
+        target: /run/yc-certs/root.crt
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health',timeout=10).read()"]
+      interval: 30s
+      timeout: 12s
+      retries: 3
+  nginx:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

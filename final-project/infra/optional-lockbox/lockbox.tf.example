@@ -1,0 +1,19 @@
+# Opt-in only. Reads metadata and verifies the selected version and key names;
+# Terraform does not read the payload using yandex_lockbox_secret_version.
+variable "lockbox_secret_id" { type = string }
+variable "lockbox_version_id" { type = string }
+
+data "yandex_lockbox_secret" "exam" {
+  secret_id = var.lockbox_secret_id
+  lifecycle {
+    postcondition {
+      condition = try(
+        one(self.current_version).id == var.lockbox_version_id &&
+        contains(one(self.current_version).payload_entry_keys, "DB_PASSWORD") &&
+        contains(one(self.current_version).payload_entry_keys, "DB_USER"),
+        false
+      )
+      error_message = "Lockbox current version/key set differs; refresh inputs before deployment."
+    }
+  }
+}

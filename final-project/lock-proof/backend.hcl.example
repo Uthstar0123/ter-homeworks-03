@@ -1,0 +1,2 @@
+bucket = "replace-with-your-existing-private-state-bucket"
+key    = "netology-final/lock-proof-unique/terraform.tfstate"
